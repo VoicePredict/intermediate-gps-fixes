@@ -1,0 +1,248 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,booktabs,caption,amsmath}
+\captionsetup{hypcap=false}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Supplementary Material: Do Intermediate GPS Fixes Improve Destination Prediction? A Matched Multi-Stage Evaluation},pdfcreator={},pdfproducer={},pdfsubject={},pdfkeywords={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\renewcommand{\thetable}{S\arabic{table}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Material}\par
+{\large Do Intermediate GPS Fixes Improve Destination Prediction?\\A Matched Multi-Stage Evaluation}\par
+Sensitivity analyses and implementation details
+\end{center}
+
+\section*{S1. Design and budget selection}
+Only epoch budget changed: architecture, features, optimizer, learning rate,
+catalogue rules, chronological splits and seeds were retained. This post-hoc
+check does not replace the primary 30-epoch figure or table. GRU remains the
+discovery-selected architecture; BiGRU is a direction sensitivity.
+
+The sealed discovery split supplied 2,712 fit and 682 chronological validation
+records from 30 users. Catalogue and normalization used fit data only. Common
+minutes retained 1,696 fit records/30 users and 411 validation records/29 users
+under unchanged availability rules. Raw fixes were cut at 5/10/20/40 minutes
+before thinning; point fractions retained the original cap-before-cut preprocessing.
+
+Sixty discovery fits covered two protocols, two directions, three inputs and
+seeds 20260723--20260727. Each ran for 90 epochs, with validation every five.
+One common budget was selected from 60 or 90 epochs (twice or three times the original);
+30 remained an anchor, not a candidate. The objective was absolute user-macro
+Hit@R90, equally averaged across four stages, seeds, inputs, directions and
+protocols, not an input contrast. Ties within $10^{-12}$ favoured 60.
+Table~\ref{tab:selection} shows the scores; their small differences are not
+significance tests.
+
+\begin{center}
+\captionof{table}{Discovery-validation selection scores. The extended budget was frozen before evaluation.}
+\label{tab:selection}
+\input{selection.tex}
+\end{center}
+
+All 60 evaluation fits used the selected 60 epochs. Fitting restarted from
+original seeds because old checkpoints lacked optimizer state. At epoch 30,
+weights, predictions, losses and example orders reproduced the old runs exactly.
+Validation preserved training random-number state. No evaluation outcome
+selected the budget or a separate arm-specific stopping rule.
+
+\section*{S2. Estimands and reproducibility}
+Evaluation populations were unchanged: 1,475 records/37 users for point fractions
+and 908 common long records/36 users for fixed minutes. Correctness was averaged
+over the five fits per case, then within users and equally across users; this is
+not an ensemble. The original 10,000 paired hierarchical user/record resamples
+were reused, preserving complete four-stage vectors across inputs and budgets.
+Intervals below are post-hoc, unadjusted 95\% percentile intervals conditional
+on the fitted seeds. They establish neither equivalence nor equal convergence.
+
+``Ends'' means first and last positions. ``Mean'' averages four stages;
+``Stage change'' is the last-stage contrast minus the first-stage contrast.
+Budget-change tables difference these quantities between 60 and 30 epochs.
+Positive input contrasts favour the first named input. CSVs retain all 864
+contrasts, 288 rates, per-seed estimates and learning curves, including D200/D1km.
+The script regenerates tables from aggregates, not raw GPS or new training;
+no coordinates or personal identifiers are included.
+
+\newpage
+\section*{S3. Point-fraction evaluation}
+Table~\ref{tab:point60} shows the 60-epoch input contrasts. Table~\ref{tab:pointchange}
+directly tests their change from 30 epochs, rather than comparing whether two
+separate intervals exclude zero. The full-prefix gain over last position
+remained positive at 25\%. The two-point GRU remained more accurate than full
+at 25\% and 50\%; none of the per-stage full-minus-ends intervals favoured full.
+
+\begin{center}
+\captionof{table}{Point fractions: 60-epoch Hit@R90 differences, percentage points [95\% interval].}
+\label{tab:point60}
+{\small\input{point_fraction_60.tex}}
+\end{center}
+
+\begin{center}
+\captionof{table}{Point fractions: paired change in each contrast, 60 minus 30 epochs, percentage points [95\% interval].}
+\label{tab:pointchange}
+{\small\input{point_fraction_change.tex}}
+\end{center}
+
+The GRU full-minus-ends contrast at 25\% changed by only 0.23 points
+[$-1.43$, 1.94]. This does not show that longer training closed the gap, nor
+does it establish that the effect is invariant to all training budgets.
+All per-stage budget-change intervals for full minus last and full minus ends
+include zero. BiGRU's ends-minus-last gain decreased at 66\% and 75\%
+(Table~\ref{tab:pointchange}). The repeated evaluations are paired sensitivities on the same users,
+not an additional independent replication.
+
+\newpage
+\section*{S4. Fixed-minute evaluation}
+Table~\ref{tab:minute60} reports the common-population fixed-minute contrasts;
+Table~\ref{tab:minutechange} reports their changes from 30 epochs. At 60 epochs,
+all individual full-minus-last and full-minus-ends intervals include zero.
+The positive stage-change estimates for full minus last also have intervals
+including zero; the marginally positive BiGRU stage-change interval at 30
+epochs is therefore not retained as a robust secondary finding.
+
+\begin{center}
+\captionof{table}{Fixed minutes: 60-epoch Hit@R90 differences, percentage points [95\% interval].}
+\label{tab:minute60}
+{\small\input{fixed_minutes_60.tex}}
+\end{center}
+
+\begin{center}
+\captionof{table}{Fixed minutes: paired change in each contrast, 60 minus 30 epochs, percentage points [95\% interval].}
+\label{tab:minutechange}
+{\small\input{fixed_minutes_change.tex}}
+\end{center}
+
+The main qualitative pattern survived the doubled budget, but individual
+secondary intervals changed. Equal epoch budgets do not certify equal
+optimization difficulty. Training duration was the only varied setting;
+learning-rate schedules, capacity and contemporary architectures were not
+searched. Fixed-minute results remain conditional on a retrospectively
+selected long-record population and do not identify a time at which history
+can safely be discarded.
+
+\newpage
+\section*{S5. Current-state weighting: grid and point fractions only}
+An earlier post-hoc check varied the weight of the last aligned state in
+probabilistic grid-pattern retrieval. Its squared grid distance received weight
+$\alpha$; each of the preceding 31 states received $(1-\alpha)/31$.
+Thus $\alpha=1/32$ exactly recovered uniform weighting, whereas $\alpha=1$
+used the last state alone. The 800-m grid, 32-state alignment, Gaussian kernel
+(2.5 cells), top-10 candidates, catalogue, voting and deterministic ties were unchanged.
+
+Eight weights were compared on the 30-user discovery cohort, using 2,712 fit
+and 682 chronological validation records. One weight was selected across
+25/50/66/75\% of recorded GPS points by mean user-macro Hit@R90, equally
+averaged over these four stages (Table~\ref{tab:gridweight}). Secondary ordering
+used higher D1km, lower mean user-level median error, proximity to $1/32$, then
+smaller $\alpha$; the highest primary score was unique.
+
+\begin{center}
+\captionof{table}{Grid-only weight selection on discovery validation. Values are not held-out test results or significance tests.}
+\label{tab:gridweight}
+\input{grid_weight_selection.tex}
+\end{center}
+
+The selected weight was $1/32$ and was locked before evaluation on 1,475
+records from 37 disjoint users. It reproduced the uniform variant, with zero
+paired accuracy difference at all four stages. This identity follows from
+selecting the same distance, rather than providing independent evidence of
+equivalence. The small validation-score differences do not establish that
+uniform weighting is generally optimal.
+
+\textbf{Scope.} This check concerns only grid representation and retrospective
+point fractions. It does not select or validate weights for continuous-coordinate
+retrieval, fixed-minute cutoffs, recurrent models or the first-and-last control.
+The original aggregate selection scores and paired evaluation contrasts are
+included as \texttt{grid\_weight\_selection.csv} and
+\texttt{grid\_weight\_contrasts.csv} in \texttt{data/}.
+
+\newpage
+\section*{S6. Additional retrieval and fixed-time results}
+These are previously reported post-hoc checks, relocated from the main text for
+readability. No new fits, predictions or selection were performed. Intervals are
+paired 95\% bootstrap intervals unless an adjusted level is specified.
+
+\paragraph{Fixed-time input contrasts.}
+On the common 908-record/36-user population, continuous retrieval's full-minus-last
+gains at 5/10/20/40 minutes were $-0.14$ [$-2.30$, 2.19],
+$-0.08$ [$-2.23$, 2.13], $-0.29$ [$-3.79$, 2.91] and
+$-1.68$ [$-9.28$, 3.94] percentage points. At the original 30 epochs, GRU gains
+were $-1.14$, $-0.62$, $-0.99$ and 2.39 points; BiGRU gains were $-2.23$,
+$-1.58$, $-2.56$ and 1.42. All eight recurrent cutoff intervals included zero.
+At 20 minutes, BiGRU full minus first-and-last was $-1.48$ [$-3.05$, $-0.07$]
+for Hit@R90; retrieval's secondary D1km difference was $-2.14$ [$-4.35$, $-0.45$].
+These intervals favoured two points. They concern the common long-record population.
+
+\paragraph{Multiplicity and common queries.}
+A post-hoc Bonferroni percentile sensitivity across four retrieval fraction gains
+retained a positive 98.75\% interval at 25\% [1.77, 11.23], but not at 50\%
+[$-0.61$, 11.13]. Restricting point-fraction retrieval to the same 908 queries/36
+users as the common fixed-time analysis retained the 25\% gain, 6.56 [0.85, 13.76],
+but weakened the 50\% result, 1.06 [$-6.94$, 7.81] (10,000 paired draws,
+seed 20261206). Different query membership alone therefore does not explain the
+earliest gain. Preprocessing, observation moments and eligible histories still differ.
+
+\paragraph{Dynamic membership.}
+At 5, 10, 20 and 40 minutes, dynamic queries numbered 1,464, 1,326, 1,127 and 915
+(37, 37, 37 and 36 users), with 4,331, 3,939, 3,344 and 2,458 candidates, respectively.
+Full-minus-last gains were 1.18, 1.56, 2.46 and $-1.65$ points, all with intervals
+including zero. Unlike common-population contrasts, these estimates combine
+changes in available observations with changes in which records qualify.
+
+\paragraph{Spatial representation.}
+The original grid's point-fraction stage contrast was $-7.23$ [$-12.52$, $-2.52$].
+When alignment was shared, the continuous-minus-grid mean gain was $-0.40$
+[$-1.92$, 1.08]. Together with the early continuous result, this shows that
+coarse cells are not necessary for the observed early gain. At fixed cutoffs,
+shared-alignment continuous-minus-grid gains were negative at all four stages;
+the 20- and 40-minute intervals excluded zero. Their stage contrast,
+$-1.42$ [$-4.97$, 1.57], did not establish that the quantization effect changed
+between the first and last cutoffs.
+
+\paragraph{GPS freshness.}
+Median fix age at 5/10/20/40 minutes was 1/1/3/15 seconds; its 90th percentile
+was 184/308/700/1,550 seconds. Restricting to fixes at most 60 seconds old retained
+729/666/588/503 records (36/34/34/35 users), with retrieval gains of 0.04,
+$-0.49$, 1.23 and 2.12 points. These are descriptive conditional means without
+intervals. The restriction changes the evaluated records and cannot establish
+a causal freshness effect.
+
+\newpage
+\section*{S7. Numerical conventions and verification}
+\paragraph{Point-count cutoff.}
+Each complete valid record is capped at 200 original samples using evenly spaced
+indices and nearest-integer, ties-to-even rounding. Both endpoints are retained.
+To obtain the prefix size, the retained count minus one is multiplied by the
+observation fraction, rounded by the same rule, and increased by one. The result
+is bounded between two and the retained count; the cutoff point is included.
+Queries and historical candidates use the same rule.
+
+\paragraph{Retrieval stabilization and ties.}
+The minimum squared candidate distance is subtracted before Gaussian
+exponentiation for numerical stability. Point-count candidates are ordered by
+squared distance, then trajectory identifier; equal region masses follow catalogue
+order. Fixed-time distances, in squared 800-m units, are grouped within $10^{-12}$
+of each group's minimum, then ordered by identifier. Accurately summed region
+masses within $10^{-12}$ of the maximum follow catalogue order.
+This tolerance is numerical, not spatial.
+
+\paragraph{Bootstrap and implementation checks.}
+The recurrent output uses an eight-dimensional user embedding, a 64-unit
+rectified-linear layer and dropout 0.15 before the catalogue output layer.
+Training uses unweighted cross-entropy and Adam with learning rate 0.003,
+weight decay 0.0005, batch size 64 and gradient-norm clipping at one.
+The five inherited training seeds are 20260723--20260727. Initial weights and
+epoch example orders match across inputs; test results do not determine stopping.
+
+Bootstrap seeds are 20260729 for fractions and 20261115 for common minutes.
+The main text specifies paired hierarchical resampling and seed-averaged
+correctness. Retrieval predictions and two-point votes were independently verified.
+Recurrent tests checked features, invariance to omitted history and future tails,
+padding, personal masks and learning on synthetic data. The original 60 fits
+passed initialization and example-order checks; independent aggregation reproduced
+216 recurrent contrast estimates and intervals. These checks do not constitute
+new independent evaluation data.
+\end{document}

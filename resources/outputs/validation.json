@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "timed_calls": 43584,
+  "buffer_replays": 21792,
+  "cases": 908,
+  "users": 36,
+  "measured_repeats": 3,
+  "paired_cases": true,
+  "checksums": true,
+  "scope": "Reaggregation of saved measurements, not remeasurement of hardware or training"
+}

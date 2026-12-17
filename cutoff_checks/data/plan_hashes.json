@@ -1,0 +1,26 @@
+{
+  "5": {
+    "user_draw_positions": "d7ae11a6eeb04087ed7804bbf81d6d156bcb39a373f19b6ed67c881ff6d61e3c",
+    "within_user_draw_positions": "20892074f0b2042b3ee607673163f153c39fddb570c982dc8a6538fcd1d7205f",
+    "trajectories_per_user": "89ddd1189a95821b532e5f71af45c89e438e1039bafdf07ad6ecf1ef30e643a8",
+    "within_user_draw_offsets": "008f7847941b997fc79666bf2607acb1e2fcaead20720fa99860781096464c95"
+  },
+  "10": {
+    "user_draw_positions": "26029da3817aff7359c9bc45bb48ee4faa176cdbb8230ffef408067ff4fe997d",
+    "within_user_draw_positions": "0f1b0ee09f7824a84d599597428791b9347e1b3f696c27e4795cf531dbf57302",
+    "trajectories_per_user": "78b12c937243bb92251b23808bc83e0df548cfbfe8e645f9f89337fac96d9d6d",
+    "within_user_draw_offsets": "fb4737ea41cb3ad3d5fe201650a97d83f18083142347cc02bfabfa796fc547e3"
+  },
+  "20": {
+    "user_draw_positions": "8dfb722ea814dd518742dae5a725d189b4be48b505238fca6fb15ca5975f0f96",
+    "within_user_draw_positions": "f574e7f34c40436550f047c8d5685d00430e1d3ac80f8f21ce0da3e27773a3cd",
+    "trajectories_per_user": "08216504da17b6c5370eaab1056ca3eb31f8bdf4b519ca4fb05c7466e3123f52",
+    "within_user_draw_offsets": "c0b62fcc2a1c46f3c541df2aaa5a3fae8eef988c345493edd9afe6071dd46d9f"
+  },
+  "40": {
+    "user_draw_positions": "0c8c90dd00eca0337fab1479785d3f0df31d2782aaa4675477f50a2b726b5ee7",
+    "within_user_draw_positions": "0cdd4c277714b699e043153ba87d5652c1dabb72699ba2dac93091273412f0ce",
+    "trajectories_per_user": "1ca861b3107e0cd4290494c94b1b67015bc4d20ad0676aefe1bdaa2cd6aab7eb",
+    "within_user_draw_offsets": "2cdfc6cf5da1e974031128ea6ad7aa3cb5bc538ab931d7ab4e725ae7d4232c24"
+  }
+}

@@ -1,0 +1,9 @@
+protocol,metric,contrast,stage,estimate_pp,ci_low_pp,ci_high_pp
+fixed_minutes,hit_r90_all,uni_full_minus_first_last,5,-0.7389320565588804,-2.709809173389589,1.1815337686845453
+fixed_minutes,hit_r90_all,uni_full_minus_first_last,10,-0.7958995346056028,-2.895945424621737,1.144382499236637
+fixed_minutes,hit_r90_all,uni_full_minus_first_last,20,-0.23900149534411952,-2.4398288902631857,2.1868487060648634
+fixed_minutes,hit_r90_all,uni_full_minus_first_last,40,-0.9199589642628325,-3.711431512824369,2.3566154586842916
+fixed_minutes,hit_r90_all,retrieval_full_minus_first_last,5,0.6273791182133053,-0.47720224085515556,1.8853984805257473
+fixed_minutes,hit_r90_all,retrieval_full_minus_first_last,10,0.5583911802773542,-0.8672520059787704,2.1285031449984144
+fixed_minutes,hit_r90_all,retrieval_full_minus_first_last,20,-1.3069823677184473,-3.5526350744904094,0.9515210057973196
+fixed_minutes,hit_r90_all,retrieval_full_minus_first_last,40,0.8358194694086407,-1.0606115984405602,2.9378364234449736

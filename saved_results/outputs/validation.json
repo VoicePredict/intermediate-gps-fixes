@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "contrasts": 366,
+  "rates": 216,
+  "maximum_draw_absolute_error": 4.551914400963142e-15,
+  "table1_byte_identical": true,
+  "new_training": false
+}

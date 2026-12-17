@@ -1,0 +1,38 @@
+{
+  "accuracy": "Existing five-seed user-macro paired 95% intervals, not a new accuracy test or a non-inferiority test",
+  "batch_size": 1,
+  "candidates": 2438,
+  "correctness": "All measured predictions matched frozen outputs; all five saved fits checked before timing; ten implementation tests passed",
+  "cpu": "Intel Core i5-8259U, 2.30 GHz nominal, 4 physical / 8 logical cores",
+  "device": "CPU",
+  "measured_passes": 3,
+  "memory": "Fresh-exec per-arm/per-cutoff RSS sampling at 1 ms plus Linux VmHWM; inherited rusage high-water is not used",
+  "minutes": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "numpy": "2.0.2",
+  "order_seed": 20261209,
+  "payload": "24 bytes per raw fix (float64 elapsed seconds, longitude, latitude); container allocations separate",
+  "python": "3.10.12",
+  "queries": 908,
+  "scope": "Post-hoc frozen-model CPU replay, not an end-to-end application benchmark",
+  "shared_machine": true,
+  "threads": 1,
+  "timing_seed": 20260723,
+  "torch": "2.12.1+cpu",
+  "training_epochs": 30,
+  "users": 36,
+  "verification_seeds": [
+    20260723,
+    20260724,
+    20260725,
+    20260726,
+    20260727
+  ],
+  "verified_gru_class_predictions": 36320,
+  "verified_measured_predictions": 43584,
+  "warmup_passes": 1
+}

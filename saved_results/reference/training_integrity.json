@@ -1,0 +1,11 @@
+{
+  "epochs": 1800,
+  "fits": 60,
+  "paired_groups": 20,
+  "per_epoch_test_predictions_available": false,
+  "same_initialization_and_epoch_order": true,
+  "scope": "Export-time private integrity audit; original model weights and server logs are not bundled.",
+  "status": "passed",
+  "stdout_rows_verified": 1800,
+  "validation_curves_available": false
+}

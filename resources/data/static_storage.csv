@@ -1,0 +1,17 @@
+arm,stage,family,representation_bytes,identifier_label_bytes,serialized_bytes,candidate_records
+full,5,retrieval,1248256,156032,1432186,2438
+first_last,5,retrieval,78016,156032,261946,2438
+full,10,retrieval,1248256,156032,1432186,2438
+first_last,10,retrieval,78016,156032,261946,2438
+full,20,retrieval,1248256,156032,1432186,2438
+first_last,20,retrieval,78016,156032,261946,2438
+full,40,retrieval,1248256,156032,1432186,2438
+first_last,40,retrieval,78016,156032,261946,2438
+full,5,gru,378600,9360,381410,0
+first_last,5,gru,378600,9360,381410,0
+full,10,gru,378600,9360,381410,0
+first_last,10,gru,378600,9360,381410,0
+full,20,gru,378600,9360,381410,0
+first_last,20,gru,378600,9360,381410,0
+full,40,gru,378600,9360,381410,0
+first_last,40,gru,378600,9360,381410,0
