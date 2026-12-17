@@ -4,7 +4,7 @@ Compare three inputs to historical retrieval, GRU and BiGRU: the full observed p
 
 ![Paired differences in destination accuracy at four point fractions and four elapsed times](saved_results/outputs/figure1.png)
 
-**Explore the results:** open [docs/index.html](docs/index.html) locally after cloning. The interactive chart works offline. Positive values favour the richer input; intervals represent paired resampling, not a test of equivalence.
+Positive values favour the richer input; intervals represent paired resampling, not a test of equivalence.
 
 ## Replay the reported results
 
