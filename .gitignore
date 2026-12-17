@@ -2,3 +2,13 @@
 __pycache__/
 runs/
 .DS_Store
+
+private/
+*.plt
+*.pt
+*.pkl
+*.log
+*.zip
+.env*
+.pytest_cache/
+*.py[cod]

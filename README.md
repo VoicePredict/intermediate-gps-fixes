@@ -1,65 +1,54 @@
 # Do Intermediate GPS Fixes Improve Destination Prediction?
 
-**A Matched Multi-Stage Evaluation** · Saved-results reproducibility artifact
+Compare three inputs to historical retrieval, GRU and BiGRU: the full observed path, its first and latest positions, and the latest position alone. Each comparison uses the same test records, personal training history and destination catalogue.
 
-Compare the full GPS prefix, its first and latest fixes, and the latest fix alone.
-The [paired effects](saved_results/outputs/figure1.png) cover two protocols:
-fractions of recorded points (1,475 records, 37 users) and fixed minutes
-(908 of those records, 36 users). These are not independent samples.
+![Paired differences in destination accuracy at four point fractions and four elapsed times](saved_results/outputs/figure1.png)
 
-## Run from the repository root
+**Explore the results:** open [docs/index.html](docs/index.html) locally after cloning. The interactive chart works offline. Positive values favour the richer input; intervals represent paired resampling, not a test of equivalence.
 
-Use Python 3.9–3.12. No GeoLife download, GPU or LaTeX installation is needed.
+## Replay the reported results
+
+Use Python 3.11 from the repository root. No GPS data, GPU or LaTeX required.
 
 ```bash
+git clone https://github.com/VoicePredict/intermediate-gps-fixes.git
+cd intermediate-gps-fixes
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r saved_results/requirements.txt
-python3 replay.py
+python -m pip install -r saved_results/requirements.txt
+python replay.py
 ```
 
-The replay checks the frozen files, runs unit tests and regenerates Figure 1
-and Tables 1–3 in a new directory under `runs/`. Allow a few minutes.
-Use `python3 replay.py --verify` for checksums alone (no dependencies).
-The replay starts from derived scores and measurements, not raw GPS.
+Expect checksum and statistical checks, then Figure 1 and Tables 1–3 under a new `runs/` directory. For checksums alone, run `python replay.py --verify`. See [paired scores](saved_results/README.md), [training budgets](budget/README.md), [changing cohorts](cutoff_checks/README.md) and [CPU measurements](resources/README.md).
 
-## Reviewer path
+## Run from GeoLife GPS files
 
-See `budget/technical_notes.md` for the data audit, implementation settings,
-numerical rules, resource measurements and secondary contrasts. From the
-archive root, run `python3 table3.py` to print the LaTeX in `table3.tex`
-from the budget and cutoff CSVs. The main figure and Tables 1–2 use 30 epochs.
+Install the additional dependencies in the same environment. Review the [Microsoft GeoLife 1.3 terms](https://www.microsoft.com/en-us/download/details.aspx?id=52367) before downloading. Only use the download command if you accept those terms.
 
-1. Read the paper and its integrated appendix first. They contain the necessary
-   supporting checks, discovery budget selection and implementation details.
-   This archive is a saved-results artifact, not a second submission PDF.
-2. Inspect `budget/data/` for all aggregate results and training/validation
-   curves. From `budget/`, run `python3 reproduce.py` to verify data checksums
-   and regenerate the six detailed tables (standard library only).
-   `budget/supplement.tex` can optionally compile these tables into a detailed
-   analysis report; the paper does not require that report to be read separately.
-3. Use `saved_results/README.md` to reproduce the main **30-epoch** figure and
-   table from pseudonymized saved scores and the original resampling plans.
-   The upper panels show full prefix minus two fixes; the lower panels show
-   two fixes minus the latest fix. All three comparisons, including full
-   prefix minus latest fix, are retained in `saved_results/outputs/contrasts.csv`.
-   This also includes user/seed diagnostics and unit tests.
-4. Run `python3 resources/reproduce.py` for the CPU resource table and detailed
-   latency, memory and storage summaries from saved, pseudonymized measurements.
-   `resources/README.md` specifies what was and was not timed. No new hardware
-   measurement or model fitting is performed by that replay.
-5. Run `python3 cutoff_checks/reproduce.py` from the archive root for the
-   dynamic retrieval comparison in Table 3, the freshness restriction and the
-   four-stage interval sensitivities. Dependencies: see `saved_results/requirements.txt`.
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s experiment
+python experiment/download.py --accept-terms
+python experiment/run.py prepare
+python experiment/run.py retrieval
+python experiment/run.py smoke
+```
 
-The directories have distinct scopes. The budget package rebuilds tables
-from frozen aggregates; the saved-results companion recomputes the original
-paired statistics from case-level scores; resources pairs measured costs
-with accuracy; cutoff_checks scores changing populations separately.
-None retrains models from raw GPS.
-The main figure and table have not been replaced by the 60-epoch sensitivity.
-No raw GeoLife records, coordinates, author identifiers, repository links,
-model checkpoints or server logs are bundled. Derived case outcomes in the
-saved-results companion have consistent pseudonyms, not guaranteed unlinkability.
+Already have GeoLife? Skip the download and pass `--root "Geolife Trajectories 1.3"` with the path containing `Data/` to **prepare**, **all** and **snapshots.py**. Preparation reads the original PLT files. Retrieval checks case-level scores against the archive. The smoke test runs one epoch on small batches for all 12 recurrent configurations.
 
-`SHA256SUMS` covers the distributed files except itself and Git configuration.
+For the full experiment, run the following instead of the three commands starting with `prepare`. Use a fresh checkout for each full run. CPU is the default; append `--device cuda` to **all** for a compatible GPU.
+
+```bash
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python experiment/run.py all
+python experiment/snapshots.py
+python experiment/benchmark.py --output private/measurements
+python experiment/tables.py
+```
+
+- [Settings](experiment/settings.json) fix the cohorts, inputs and seeds. Discovery uses 30 users. Evaluation covers 1,475 records from 37 other users at 25/50/66/75% of recorded points. The common 5/10/20/40-minute subset contains 908 of those records from 36 users. Each raw record is cut before thinning for timed queries.
+- Five seeds × twelve configurations per cohort require 120 fits. Discovery checks 30/60/90 epochs. Evaluation retains the original 30-epoch analysis and fixed 60-epoch sensitivity, regardless of new validation scores.
+- [Analysis](experiment/analysis.py) uses the archived paired resampling plans with new predictions. Find rates, contrasts, Figure 1 and Table 1 under `private/evaluation/{30,60}/`; cost and sensitivity tables go to `private/evaluation/tables/`. Training and CPU timings can vary by platform. The separate historical grid-weight diagnostic is replayed from aggregates only.
+
+The [MIT license](LICENSE) covers software, not GeoLife. Raw records, trained weights and local measurements stay under ignored paths. The replay includes pseudonymized case scores, not GPS coordinates.

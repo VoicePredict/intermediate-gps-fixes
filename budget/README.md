@@ -1,20 +1,6 @@
-# Anonymous supplementary analyses and implementation details
+# Training budgets and sensitivity analyses
 
-The necessary checks and implementation details are now integrated into the
-paper's appendix, in one PDF using the conference template. This directory
-retains detailed numerical exports and an optional analysis-report source;
-its separately compiled PDF is not part of the submission package.
-
-`supplement.tex` contains the protocol, discovery selection and full Hit@R90
-contrast tables, plus the separate grid/point-fraction weight check in S5.
-S6 retains additional fixed-time and retrieval sensitivities previously reported
-in the main text. S7 specifies rounding, numerical ties, neural output/optimizer
-settings and implementation checks. These are relocated explanations and
-existing results, not new experiments. The table script regenerates Tables S1-S6;
-the narrative sections are maintained in `supplement.tex`.
-`data/` contains all aggregate results, including the other
-metrics and seed-specific estimates. No raw GPS, user IDs, trip identifiers,
-server addresses, author names or identifying repository links are included.
+The optional report includes the discovery protocol, grid-weight diagnostic and numerical checks.
 
 Rebuild with Python 3 (standard library only) and a LaTeX installation:
 

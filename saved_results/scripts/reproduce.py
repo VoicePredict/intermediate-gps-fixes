@@ -229,7 +229,7 @@ def draw_figure(rows, output):
     plt.close(fig)
 
 
-def assets(rates, contrasts, out):
+def assets(rates, contrasts, out, *, frozen=True):
     rows = figure_rows(contrasts)
     draw_figure(rows, out / 'figure1')
     rows.to_csv(out / 'figure1_values.csv', index=False)
@@ -246,7 +246,8 @@ def assets(rates, contrasts, out):
                 lines.append(f'{label if index==0 else ""} & {sl} & '+' & '.join(f'{v:.2f}' for v in vals)+r' \\')
     lines += [r'\bottomrule',r'\end{tabular}']
     text='\n'.join(lines)+'\n'
-    assert text==(ROOT/'reference/table1.tex').read_text(), 'Table 1 mismatch'
+    if frozen:
+        assert text==(ROOT/'reference/table1.tex').read_text(), 'Table 1 mismatch'
     (out/'table1.tex').write_text(text)
 
 

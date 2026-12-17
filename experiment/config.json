@@ -1,0 +1,37 @@
+{
+  "minutes": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "models": [
+    "retrieval",
+    "gru"
+  ],
+  "arms": [
+    "full",
+    "first_last"
+  ],
+  "training_epochs": 30,
+  "timing_seed": 20260723,
+  "verification_seeds": [
+    20260723,
+    20260724,
+    20260725,
+    20260726,
+    20260727
+  ],
+  "threads": 1,
+  "batch_size": 1,
+  "warmup_passes": 1,
+  "measured_passes": 3,
+  "order_seed": 20261209,
+  "device": "cpu",
+  "memory_sampler_seconds": 0.001,
+  "queries": 908,
+  "users": 36,
+  "candidate_records": 2438,
+  "sample_cap": 200,
+  "alignment_states": 32
+}
