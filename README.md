@@ -26,4 +26,10 @@ python experiment/run.py prepare
 python experiment/run.py smoke
 ```
 
+## 3. Full experiment
+
+```bash
+python experiment/run.py all
+```
+
 [Full experiment instructions](experiment/README.md)
